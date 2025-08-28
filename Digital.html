@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+ <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: black;
+    }
+    header {
+      background: white;
+      padding: 15px 0;
+    }
+    nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 30px;
+      margin-right: 40px;
+    }
+    nav a {
+      text-decoration: none;
+      color: darkblue;
+      font-size: 18px;
+    }
+    nav a:hover {
+      color: purple;
+    }
+    section {
+      padding: 60px;
+      text-align: center;
+    }
+    .about-section img {
+      width: 250px;
+      height: 300px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    h1, h2 {
+      margin-bottom: 20px;
+      color:white;
+    }
+    .projects-section {
+      padding: 40px;
+      text-align: center;
+    }
+    .project-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: inline-block;
+      margin: 15px;
+      width: 250px;
+      padding: 20px;
+    }
+    .project-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .project-card h3 {
+      margin: 15px 0 10px;
+    }
+    .project-card a {
+      text-decoration: none;
+      color: white;
+      background: #007bff;
+      padding: 8px 15px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .project-card a:hover {
+      background: #0056b3;
+    }
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    form button {
+      background:gray;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: lawngreen;
+    }
+    #response {
+      margin-top: 10px;
+      color: lightgreen;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h1>Welcome to My Portfolio!</h1>
+    <p style="color: white;">
+      Im a passionate student in fullstack development.
+      If you want to know me just check it out my portfolio.<br>***thankyou***
+    </p>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <img src="/IMG-20250727-WA0002.jpg" alt="About Me">
+    <div class="about-text">
+      <h2>About Me</h2>
+      <p style="color: white;">
+        Hi, I'm Madhumitha.j 👋 I’m a college student who loves programming, 
+        learning new languages, and creating cool projects. 
+        I also enjoy exploring cultures and meeting new people. 
+      </p>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <h2>My Projects</h2>
+
+    <div class="project-card">
+      <img src="/Screenshot_20250827_232241_Spck Editor.jpg" alt="Project 1">
+      <h3>Project Title 1</h3>
+      <p>
+        My first project is a digital portfolio website that I created by attending nanmudhalvan 
+        and using YouTube for reference. <br>
+        A simple website built using HTML, CSS, and JavaScript.
+      </p>
+      <a href="project1.html" target="_blank">View Project</a>
+    </div>
+
+    <div class="project-card">
+      <img src="project2.jpg" alt="Project 2">
+      <h3>Project Title 2</h3>
+      <p>
+        The second one is coming in 2026 — I am going to create an application 
+        for a service-based company as my UG final year project. 
+        <br>A mobile app created using Python, HTML, CSS and JavaScript.
+      </p>
+      <a href="project2.html" target="_blank">View Project</a>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <p id="response"></p>
+  </section>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // prevent refresh
+      
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const response = document.getElementById("response");
+
+      if(name && email && message){
+        response.textContent = "✅ Message Sent Successfully!";
+        // clear fields
+        document.getElementById("contactForm").reset();
+      } else {
+        response.style.color = "red";
+        response.textContent = "⚠️ Please fill all fields before sending!";
+      }
+    });
+  </script>
+
+</body>
+</html>
